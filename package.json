@@ -1,11 +1,10 @@
 {
   "name": "@nice-move/prettier-plugin-package-json",
-  "version": "0.9.3",
+  "version": "0.9.5",
   "description": "A `prettier` plugin to make `package.json` prettier",
   "license": "MIT",
   "author": {
-    "name": "Eric Chen",
-    "email": "airkro@qq.com"
+    "name": "Eric Chen"
   },
   "keywords": [
     "nice-move",
@@ -32,6 +31,7 @@
   "type": "module",
   "scripts": {
     "build": "best-shot prod",
+    "fmt:prettier": "prettier -w .",
     "lint:staged": "nice-move lint staged",
     "prepare": "nice-move git hooks",
     "prepublishOnly": "pnpm run lint:staged && pnpm test",
@@ -40,28 +40,28 @@
     "test": "ava --fail-fast"
   },
   "devDependencies": {
-    "@bring-it/cli": "^0.10.0",
-    "@bring-it/npm": "^0.8.3",
-    "@nice-move/all-in-base": "^0.5.3",
-    "ava": "^6.4.1",
-    "best-shot": "^0.10.0",
-    "eslint": "^9.31.0",
-    "eslint-plugin-ava": "^15.1.0",
-    "garou": "^0.9.11",
-    "normalize-package-data": "^7.0.0",
-    "npm-normalize-package-bin": "^4.0.0",
-    "prettier": "~3.5.3",
+    "@bring-it/cli": "^0.11.3",
+    "@bring-it/npm": "^0.9.6",
+    "@nice-move/all-in-base": "^0.8.8",
+    "ava": "^8.0.1",
+    "best-shot": "^0.11.0",
+    "eslint": "^9.39.4",
+    "eslint-plugin-ava": "^17.0.1",
+    "garou": "^0.9.21",
+    "normalize-package-data": "^9.0.0",
+    "npm-normalize-package-bin": "^6.0.0",
+    "prettier": "^3.9.4",
     "prettier-package-json": "^2.8.0",
-    "sort-keys": "^5.1.0",
-    "typescript": "^5.8.3"
+    "sort-keys": "^6.0.1",
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "prettier": "^3.5.3"
+    "prettier": "^3.8.5"
   },
-  "packageManager": "pnpm@10.13.1",
+  "packageManager": "pnpm@10.34.4",
   "engines": {
     "node": ">=22.11.0 || ^20.5.0",
-    "pnpm": ">=10.10.0"
+    "pnpm": ">=10.34.0"
   },
   "publishConfig": {
     "access": "public",

@@ -1,4 +1,4 @@
-import { parsers as temp } from 'prettier/parser-babel.js';
+import { parsers as temp } from 'prettier/parser-babel';
 
 import { normalize } from './normalize.mjs';
 

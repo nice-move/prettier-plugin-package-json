@@ -55,7 +55,7 @@ function trimVersion(version) {
   return version
     .split('||')
     .map((item) => item.trim().replaceAll(/\s+/g, ' '))
-    .sort()
+    .toSorted()
     .join(' || ');
 }
 
@@ -114,15 +114,15 @@ export function normalize(text) {
     Array.isArray(io.workspaces) &&
     io.workspaces.length > 0
   ) {
-    io.workspaces = [...new Set(io.workspaces)].sort();
+    io.workspaces = [...new Set(io.workspaces)].toSorted();
   }
 
   if (io.workspaces?.packages && io.workspaces.packages.length > 0) {
-    io.workspaces.packages = [...new Set(io.workspaces.packages)].sort();
+    io.workspaces.packages = [...new Set(io.workspaces.packages)].toSorted();
   }
 
   if (io.workspaces?.nohoist && io.workspaces.nohoist.length > 0) {
-    io.workspaces.nohoist = [...new Set(io.workspaces.nohoist)].sort();
+    io.workspaces.nohoist = [...new Set(io.workspaces.nohoist)].toSorted();
   }
 
   if (io.main && io.main.startsWith('./')) {
