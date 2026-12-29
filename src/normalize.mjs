@@ -48,7 +48,11 @@ function haveGit(io) {
 }
 
 function sort(object) {
-  return sortKeys(object, { deep: true });
+  return sortKeys(object, {
+    // Node resolves conditions in insertion order, including nested ones.
+    deep: ({ depth, key }) =>
+      depth > 0 || (key !== 'exports' && key !== 'imports'),
+  });
 }
 
 function trimVersion(version) {

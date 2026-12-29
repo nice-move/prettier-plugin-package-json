@@ -31,3 +31,39 @@ const original = `{
 test('Usage', formatter, original);
 
 test('Empty', formatter, '{}');
+
+test('preserves condition order in exports and imports', async (t) => {
+  const conditions = {
+    types: './index.d.ts',
+    import: './index.mjs',
+    require: './index.cjs',
+    default: './fallback.js',
+  };
+  const pkg = {
+    exports: { '.': conditions },
+    imports: { '#internal': [{ node: conditions, default: './other.js' }] },
+    resolutions: { b: '2', a: '1' },
+  };
+  const output = await format(JSON.stringify(pkg), {
+    parser: 'package-json',
+    plugins: [plugin],
+  });
+  const result = JSON.parse(output);
+
+  t.deepEqual(Object.keys(result.exports['.']), Object.keys(conditions));
+  t.deepEqual(Object.keys(result.imports['#internal'][0]), ['node', 'default']);
+  t.deepEqual(
+    Object.keys(result.imports['#internal'][0].node),
+    Object.keys(conditions),
+  );
+  t.deepEqual(Object.keys(result.resolutions), ['a', 'b']);
+});
+
+test('keeps scripts with double quotes valid JSON on repeated runs', async (t) => {
+  const scripts = { lint: 'eslint "src/**/*.js"' };
+  const options = { parser: 'package-json', plugins: [plugin] };
+  const output = await format(JSON.stringify({ scripts }), options);
+
+  t.deepEqual(JSON.parse(output).scripts, scripts);
+  t.is(await format(output, options), output);
+});
