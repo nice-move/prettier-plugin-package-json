@@ -1,6 +1,6 @@
 {
   "name": "@nice-move/prettier-plugin-package-json",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "description": "A `prettier` plugin to make `package.json` prettier",
   "license": "MIT",
   "author": {
@@ -30,7 +30,7 @@
   "files": [],
   "type": "module",
   "scripts": {
-    "build": "best-shot prod",
+    "build": "tsdown",
     "fmt:prettier": "prettier -w .",
     "lint:staged": "nice-move lint staged",
     "prepare": "nice-move git hooks",
@@ -42,25 +42,25 @@
   "devDependencies": {
     "@bring-it/cli": "^0.11.3",
     "@bring-it/npm": "^0.9.6",
-    "@nice-move/all-in-base": "^0.8.8",
-    "ava": "^8.0.1",
-    "best-shot": "^0.11.0",
-    "eslint": "^9.39.4",
-    "eslint-plugin-ava": "^17.0.1",
-    "garou": "^0.9.21",
+    "@nice-move/all-in-base": "^0.10.3",
+    "ava": "^8.6.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-ava": "^18.0.0",
+    "garou": "^0.10.1",
     "normalize-package-data": "^9.0.0",
     "npm-normalize-package-bin": "^6.0.0",
-    "prettier": "^3.9.4",
+    "prettier": "^3.10.3",
     "prettier-package-json": "^2.8.0",
     "sort-keys": "^6.0.1",
+    "tsdown": "^0.23.13",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
     "prettier": "^3.8.5"
   },
-  "packageManager": "pnpm@10.34.4",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
-    "node": ">=22.11.0 || ^20.5.0",
+    "node": ">=22.18.0",
     "pnpm": ">=10.34.0"
   },
   "publishConfig": {
